@@ -1,0 +1,24 @@
+{
+  "name": "com.bytecoders.uptimecheck",
+  "version": "1.0.0",
+  "description": "Up Time checker for spun down avoidance",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Harsh5488/upTimeCheck.git"
+  },
+  "keywords": ["up", "time", "check"],
+  "author": "Harsh5488",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Harsh5488/upTimeCheck/issues"
+  },
+  "homepage": "https://github.com/Harsh5488/upTimeCheck#readme"
+}
