@@ -1,6 +1,7 @@
 /**
  * Up Time Checker – pings a URL at a fixed interval.
- * Requires env: PING_URL, WAIT_TIME_MS (interval in milliseconds).
+ * Exposes GET /healthz for liveness/readiness checks.
+ * Requires env: PING_URL, WAIT_TIME_MS (interval in ms), PORT (for health server).
  */
 
 const http = require("http");
@@ -10,6 +11,7 @@ require("dotenv").config();
 
 const PING_URL = process.env.PING_URL;
 const WAIT_TIME_MS = process.env.WAIT_TIME_MS;
+const PORT = process.env.PORT;
 
 if (!PING_URL) {
   console.error("PING_URL environment variable is required.");
@@ -18,6 +20,17 @@ if (!PING_URL) {
 
 if (!WAIT_TIME_MS) {
   console.error("WAIT_TIME_MS environment variable is required.");
+  process.exit(1);
+}
+
+if (!PORT) {
+  console.error("PORT environment variable is required.");
+  process.exit(1);
+}
+
+const port = Number(PORT);
+if (Number.isNaN(port) || port <= 0 || port > 65535) {
+  console.error("PORT must be a number between 1 and 65535.");
   process.exit(1);
 }
 
@@ -60,6 +73,22 @@ function ping() {
 
   req.end();
 }
+
+const healthzBody = JSON.stringify({ status: "ok" });
+
+const server = http.createServer((req, res) => {
+  if (req.method === "GET" && req.url === "/healthz") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(healthzBody);
+    return;
+  }
+  res.writeHead(404);
+  res.end();
+});
+
+server.listen(port, () => {
+  console.log(`Health server listening on port ${port}, GET /healthz`);
+});
 
 console.log(`Pinging ${PING_URL} every ${waitMs}ms`);
 ping();
