@@ -8,17 +8,25 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "dotenv": "^16.4.5"
+    "dotenv": "^16.4.5",
+    "firebase-admin": "^13.10.0"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Harsh5488/upTimeCheck.git"
   },
-  "keywords": ["up", "time", "check"],
+  "keywords": [
+    "up",
+    "time",
+    "check"
+  ],
   "author": "Harsh5488",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/Harsh5488/upTimeCheck/issues"
   },
-  "homepage": "https://github.com/Harsh5488/upTimeCheck#readme"
+  "homepage": "https://github.com/Harsh5488/upTimeCheck#readme",
+  "engines": {
+    "node": ">=20"
+  }
 }

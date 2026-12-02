@@ -93,3 +93,7 @@ server.listen(port, () => {
 console.log(`Pinging ${PING_URL} every ${waitMs}ms`);
 ping();
 setInterval(ping, waitMs);
+
+if (process.env.FIREBASE_SERVICE_ACCOUNT_PATH) {
+  require("./poster").start();
+}
